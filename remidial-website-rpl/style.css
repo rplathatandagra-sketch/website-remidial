@@ -1,0 +1,250 @@
+/* --- Reset & Variabel Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #1a1a1a;
+    --accent-color: #ff4757;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --bg-light: #f1f2f6;
+    --card-bg: #ffffff;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Header & Navigasi (Flexbox) --- */
+header {
+    background-color: var(--primary-color);
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.logo {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+/* Hover Effect & Active State */
+nav a:hover, nav a.active {
+    color: var(--text-light);
+    background-color: var(--accent-color);
+}
+
+/* --- Layout Utama & Main --- */
+main {
+    flex: 1;
+    padding: 40px 10%;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--primary-color);
+    color: #888888;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+/* --- Komponen Halaman --- */
+
+/* 1. Beranda (Banner & Welcome) */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/1200/500') no-repeat center center/cover;
+    color: var(--text-light);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.quote-container {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-left: 5px solid var(--accent-color);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 18px;
+    color: #555;
+}
+
+/* 2. Profil (Table & Bio) */
+.profile-container {
+    display: flex;
+    gap: 40px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-color);
+}
+
+.bio-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.bio-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.bio-table td:first-child {
+    font-weight: bold;
+    width: 30%;
+    color: var(--accent-color);
+}
+
+/* 3. Galeri (Grid Layout) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item caption {
+    display: block;
+    padding: 15px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-dark);
+}
+
+/* 4. Artikel */
+.article-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.article-img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.article-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+    color: #444;
+}
+
+/* 5. Kontak */
+.contact-container {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-info p {
+    font-size: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-social {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.btn-social:hover {
+    background-color: var(--accent-color);
+}
+
